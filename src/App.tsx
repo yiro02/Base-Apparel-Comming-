@@ -5,7 +5,7 @@ import { useForm } from "react-hook-form";
 import type { SubmitHandler } from "react-hook-form";
 import "./index.css";
 import IconError from "./assets/IconError.svg";
-
+import BgImagen from "./component-icons/BgImagen";
 type Inputs = {
   EmailAddress: string;
 };
@@ -42,7 +42,7 @@ function App() {
       </div>
 
       {/* ✅ Sección izquierda (contenido) */}
-      <div className="flex flex-col justify-items-center-safe md:items-start md:w-1/2 bg-[url('/images/bg-pattern-desktop.svg')] bg-cover bg-no-repeat">
+      <div className="flex flex-col justify-items-center-safe md:items-start md:w-1/2  ">
         {/* Logo */}
         <div className="w-full sr-only md:not-sr-only flex  self-center-safe ">
           <img
@@ -59,7 +59,7 @@ function App() {
           </h1>
 
           <h2 className="uppercase text-[#413a3a] md:font-Toñin realtive sm:tracking-[16px] text-5xl md:text-7xl
-         leading-[3rem] mb-6 text-center md:text-left font-medium sm:leading-[5.6rem]  ">
+         leading-[3rem] mb-6 text-center md:text-left font-medium sm:leading-[5.6rem]">
             coming <br /> soon
           </h2>
         </div>
@@ -100,17 +100,17 @@ function App() {
           >
             <IconArrow className="mt-6 ml-6" />
           </button>
-                
+
           {/* Mensaje de error */}
-            {errors.EmailAddress && (
+          {errors.EmailAddress && (
             <div className="relative top-30 left-1  text-Red-500 font-josefin  font-extrabold text-2xl flex items-center justify-items-center flex-row-reverse">
               <img src={IconError} alt="Error" className="w-10 h-10 mr-30 absolute -top-42.5" />
-               <p className="font-Toñin flex flex-1 -top-25 relative font-medium">{errors.EmailAddress.message}</p>
+              <p className="font-Toñin flex flex-1 -top-25 relative font-medium">{errors.EmailAddress.message}</p>
             </div>
           )}
         </form>
       </div>
-
+    {/*  <BgImagen color='#FF0303'   />*/}
       {/* ✅ Imagen lateral en desktop */}
       <div className="hidden md:flex md:w-1/2">
         <img
@@ -119,6 +119,7 @@ function App() {
           className="w-full h-full object-cover"
         />
       </div>
+
     </div>
   );
 }
